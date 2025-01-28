@@ -33,8 +33,7 @@ Integration tests (IT) should cover testing code which is not already under test
 
 * Messaging service (e.g. Kafka) is down - do microservice behave properly? PO should define behavior when a service is not available.
 * Microservice calls another microservice: what if the called microservice is not responding? Does caller behave as defined by PO/architect/design?
-* Roles and Authorizations
-** licensing
+* Roles and Authorizations and licensing
 
 Integration Tests (IT) are run against the deployed application which separates them from unit tests which are executed at build time. OPA is used for UI integration tests and Cucumber is used for API integration tests. Both OPA and Cucumber use Gherkin to specify test cases, allowing non-developers such as product owners and QA to use a single language in both layers.
 
