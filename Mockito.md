@@ -181,9 +181,7 @@ If all else fails, you can explicitly call `ArgumentMatcher.any()` or `Matcher.a
 
 This first example is not ideal since it doesn't validate the final `varags` to `JdbcTemplate.query()`:
 
----
-Non-Ideal Solution
----
+>Non-Ideal Solution
 
 ```java
 ...
@@ -219,9 +217,7 @@ This is how you match a generic argument with Mockito. If you had just used `any
 
 A better example for mocking/verifying `JdbcTemplate.query()` would be to use an `ArgumentCaptor` to verify the query parameters `vararg`:
 
----
-Good Solution
----
+> Good Solution
 
 ```java
 ...
