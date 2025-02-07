@@ -149,8 +149,8 @@ public void methodUnderTest_givenX_thenY {
 
 There are two unique challenges to mock/verify Spring's `JdbcTemplate`:
 
-# Matching the generic `RowMapper<T>`
-# Organizing the imports of Mockito and Hamcrest matchers
+1. Matching the generic `RowMapper<T>`
+2. Organizing the imports of Mockito and Hamcrest matchers
 
 Because `JdbcTemplate.query()` is so overloaded, you can't easily use `any()` everywhere - and as noted above - you don't want to. Additionally, because Mockito borrows some static method names from Hamcrest, you may end up using a Hamcrest `Matcher` when you meant to use a Mockito `ArgumentMatcher`. This will often result in a confusing runtime error:
 
