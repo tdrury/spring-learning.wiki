@@ -42,7 +42,7 @@ If the returned values from a mocked method become part of the values which are 
 public void getStepDetails_givenStepHasOneStartAndOneComplete_thenStepDetailsReturned() {
     // given
     String step = "Step1";
-    List<StepLogDto> stepLogs = buildStepLogsWithOneStartAndComplete(step);
+    List<StepLogDto> stepLogs = buildStepLogsWithOneStartAndComplete(step); // internal test method to build a test Step Log data structure
     doReturn(stepLogs).when(stepService).getStepLogsForStep(step);
     ...
  
@@ -205,7 +205,7 @@ import static org.hamcrest.Matchers.*;                 // import Hamcrest Matche
         StepDetails stepDetails = stepService.getStepDetails(step);
  
         // then
-        assertThat(stepDetails.getStep(), is(step));
+        assertThat(stepDetails.getName(), is(step));
         assertThat(stepDetails.getSteps(), hasSize(1));
         assertThat(stepDetails.getSteps().get(0).getOperation(), is("OP1"));
     }
@@ -246,9 +246,9 @@ import static org.hamcrest.Matchers.*;                 // import Hamcrest Matche
         // then
         assertThat(queryParams.getAllValues().size(), is(1));
         assertThat(queryParams.getAllValues().get(0), is(step));  // verify varargs sent to JdbcTemplate.query()
-        assertThat(stepDetails.getStep(), is(step));
+        assertThat(stepDetails.getName(), is(step));
         assertThat(stepDetails.getSteps(), hasSize(1));
-        assertThat(stepDetails.getSteps().get(0).getOperation(), is("OP10"));
+        assertThat(stepDetails.getSteps().get(0).getOperation(), is("OP1"));
     }
 ```
 There is one minor caveat with this solution. It won't work well if you want to mock multiple calls to `JdbcTemplate.query()` and verify the varargs to all the calls. This is because `ArgumentCaptor.getAllValues()` can't differentiate which arguments go with which call. For example, if your first call to `query()` uses two `varargs` and the second call uses one, then `getAllValues().size()` is three. Instead, if your first call uses one `vararg` and the second call uses two, you again get three results from `getAllValues()`. It's a minor point, but worth remembering.
