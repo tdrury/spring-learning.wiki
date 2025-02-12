@@ -84,7 +84,7 @@ public void getTenantDatabaseConnection_givenTenantIsNotValid_thenExceptionThrow
 
 # Use Hamcrest to Improve Readability
 
-The [Hamcrest](http://hamcrest.org/JavaHamcrest/)library makes tests easier to read.
+The [Hamcrest](http://hamcrest.org/JavaHamcrest/) library makes tests easier to read.
 
 ## Avoid assertEquals()
 
