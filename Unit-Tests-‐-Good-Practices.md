@@ -102,4 +102,4 @@ assertThat(result.getValue(), is(testValue)); // easy to read and unambiguous
 Of course there is much, much more to Hamcrest than `assertThat()`.
 
 
-[^1] Agile Software Engineering tries to avoid the term "best practice" because practices change - sometimes rapidly. Therefore a practice can never be assumed to be "best" - only "good".
+[^1]: Agile Software Engineering tries to avoid the term "best practice" because practices change - sometimes rapidly. Therefore a practice can never be assumed to be "best" - only "good".
