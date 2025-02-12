@@ -69,7 +69,7 @@ public void getTenantDatabaseConnection2() {  // TERRIBLE PRACTICE !
 
 ## Good Practice
 
-To get around this problem and enhance the readability of tests, use a BDD-style naming convention. Recall BDD tests are structured in the "given-when-then" fashion, where "given" is the test setup, "when" is calling the method-under-test, and "then" are the assertions of functional correctness. This can be summarized by the name of the test. It's also nice to keep the method-under-test first so that the tests are grouped in the IDE's structured view of the class. The test name would follow "`<when>_given<Conditions>_then<Results>`". For example:
+To get around this problem and enhance the readability of tests, use a BDD-style naming convention. Recall BDD tests are structured in the "given-when-then" fashion, where "given" is the test setup, "when" is calling the method-under-test, and "then" are the assertions of functional correctness. This can be summarized by the name of the test. It's also nice to keep the method-under-test first so that the tests are grouped in the IDE's structured view of the class. The test name would follow `<when>_given<Conditions>_then<Results>`. For example:
 
 ```java
 @Test
